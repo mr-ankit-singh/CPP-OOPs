@@ -91,8 +91,8 @@
  *   Forward declaration        ─► class B;  (use before full definition)
  *   Header + source files      ─► Car.h / Car.cpp / main.cpp
  *
- *  ✔ Static members → see 11_StaticMembers.cpp
- *  ✔ protected + inheritance in depth → see 06_Inheritance.cpp
+ *  ✔ Static members → see 04_StaticMembers.cpp
+ *  ✔ protected + inheritance in depth → see 08_Inheritance.cpp
  */
 
 

@@ -56,7 +56,7 @@
  *   Static vs non-static         ─► table + example
  *
  *  ✔ Singleton (one object only, built with static) →
- *    18_DesignPatterns.cpp
+ *    19_DesignPatterns.cpp
  */
 
 

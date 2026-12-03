@@ -112,7 +112,17 @@
  *   │   ├── Private Constructor (stop object creation)  (NEW)
  *   │   └── RAII (constructor gets, destructor frees)  ⭐  (NEW)
  *   │
- *   ├── 4. ENCAPSULATION
+ *   ├── 4. STATIC MEMBERS
+ *   │   ├── Static Data Members
+ *   │   ├── Static Member Functions
+ *   │   ├── Lifetime and Scope of Static Members
+ *   │   ├── Initialization of Static Data
+ *   │   ├── static const and inline static (C++17)  (NEW)
+ *   │   ├── Static local variable inside a member function  (NEW)
+ *   │   ├── Counting objects with a static counter  (NEW)
+ *   │   └── Static vs Non-Static Members
+ *   │
+ *   ├── 5. ENCAPSULATION
  *   │   ├── Data Binding (Data + Function together)
  *   │   ├── Data Hiding using Access Modifiers
  *   │   ├── Interfaces for Safe Access
@@ -122,17 +132,42 @@
  *   │   ├── Real-Life Examples (Bank Account, Student Info)
  *   │   └── Benefits (Security, Maintainability)
  *   │
- *   ├── 5. ABSTRACTION
- *   │   ├── Concept of Abstraction
- *   │   ├── Hiding Implementation Details
- *   │   ├── Showing Only Essential Features
- *   │   ├── Abstract Classes
- *   │   ├── Pure Virtual Functions
- *   │   ├── Interface (class with ONLY pure virtual functions)  (NEW)
- *   │   ├── Abstraction using header files  (NEW)
- *   │   └── Abstraction vs Encapsulation  ⭐
+ *   ├── 6. FRIEND CONCEPT
+ *   │   ├── Friend Function
+ *   │   │   ├── Declaration and Syntax
+ *   │   │   ├── Access to Private/Protected Members
+ *   │   │   └── Use Cases (Operator Overloading, Two-Class Talk)
+ *   │   ├── Friend Member Function of another class  (NEW)
+ *   │   ├── Friend Class
+ *   │   │   ├── Relationship Between Classes
+ *   │   │   └── Advantages and Risks
+ *   │   ├── Friendship is NOT inherited / mutual / transitive  (NEW)
+ *   │   └── Friend vs Member Function
  *   │
- *   ├── 6. INHERITANCE
+ *   ├── 7. OPERATOR OVERLOADING
+ *   │   ├── Need for Operator Overloading
+ *   │   ├── Rules & Limitations
+ *   │   ├── Operators that CANNOT be overloaded (:: . .* ?:)  ⭐  (NEW)
+ *   │   ├── Unary Operators (++, --, -, !)
+ *   │   │   └── Prefix ++a vs Postfix a++ (int dummy)  ⭐  (NEW)
+ *   │   ├── Binary Operators (+, -, *, /, ==, !=, ...)
+ *   │   ├── Overloading Using
+ *   │   │   ├── Member Function
+ *   │   │   └── Non-Member (Friend) Function
+ *   │   ├── Assignment Operator (=)
+ *   │   │   └── Self-assignment check + Copy-and-Swap  (NEW)
+ *   │   ├── Compound Assignment (+=, -=, ...)  (NEW)
+ *   │   ├── Stream Operators (<<, >>)
+ *   │   ├── Relational Operators
+ *   │   ├── Spaceship <=> and = default comparison (C++20)  (NEW)
+ *   │   ├── Subscript Operator [ ]  (NEW)
+ *   │   ├── Function Call Operator ( ) → Functor
+ *   │   ├── Arrow -> and * (smart-pointer style)  (NEW)
+ *   │   ├── Conversion Operator (operator int, operator bool)  (NEW)
+ *   │   ├── new / delete Overloading  (NEW)
+ *   │   └── Rules for Return Type and Arguments
+ *   │
+ *   ├── 8. INHERITANCE
  *   │   ├── Concept of Reusability
  *   │   ├── Base Class and Derived Class
  *   │   ├── IS-A vs HAS-A  ⭐  (NEW)
@@ -163,7 +198,7 @@
  *   │   ├── Object Slicing  ⭐  (NEW)
  *   │   └── What is NOT inherited (ctor, dtor, friend, =)  (NEW)
  *   │
- *   ├── 7. POLYMORPHISM
+ *   ├── 9. POLYMORPHISM
  *   │   ├── Meaning ("Many Forms")
  *   │   ├── Compile-Time Polymorphism (Static Binding)
  *   │   │   ├── Function Overloading
@@ -183,69 +218,49 @@
  *   │   ├── Static Polymorphism with CRTP  (NEW)
  *   │   └── std::variant + std::visit (no virtual)  (NEW)
  *   │
- *   ├── 8. FRIEND CONCEPT
- *   │   ├── Friend Function
- *   │   │   ├── Declaration and Syntax
- *   │   │   ├── Access to Private/Protected Members
- *   │   │   └── Use Cases (Operator Overloading, Two-Class Talk)
- *   │   ├── Friend Member Function of another class  (NEW)
- *   │   ├── Friend Class
- *   │   │   ├── Relationship Between Classes
- *   │   │   └── Advantages and Risks
- *   │   ├── Friendship is NOT inherited / mutual / transitive  (NEW)
- *   │   └── Friend vs Member Function
- *   │
- *   ├── 9. OPERATOR OVERLOADING
- *   │   ├── Need for Operator Overloading
- *   │   ├── Rules & Limitations
- *   │   ├── Operators that CANNOT be overloaded (:: . .* ?:)  ⭐  (NEW)
- *   │   ├── Unary Operators (++, --, -, !)
- *   │   │   └── Prefix ++a vs Postfix a++ (int dummy)  ⭐  (NEW)
- *   │   ├── Binary Operators (+, -, *, /, ==, !=, ...)
- *   │   ├── Overloading Using
- *   │   │   ├── Member Function
- *   │   │   └── Non-Member (Friend) Function
- *   │   ├── Assignment Operator (=)
- *   │   │   └── Self-assignment check + Copy-and-Swap  (NEW)
- *   │   ├── Compound Assignment (+=, -=, ...)  (NEW)
- *   │   ├── Stream Operators (<<, >>)
- *   │   ├── Relational Operators
- *   │   ├── Spaceship <=> and = default comparison (C++20)  (NEW)
- *   │   ├── Subscript Operator [ ]  (NEW)
- *   │   ├── Function Call Operator ( ) → Functor
- *   │   ├── Arrow -> and * (smart-pointer style)  (NEW)
- *   │   ├── Conversion Operator (operator int, operator bool)  (NEW)
- *   │   ├── new / delete Overloading  (NEW)
- *   │   └── Rules for Return Type and Arguments
- *   │
- *   ├── 10. VIRTUAL FUNCTIONS AND ABSTRACT CLASSES
- *   │   ├── Virtual Function Basics
- *   │   ├── Late Binding
+ *   ├── 10. VIRTUAL FUNCTIONS
+ *   │   ├── Virtual Function Basics (the "sticker vs box" idea)
+ *   │   ├── The problem without virtual (static binding)
+ *   │   ├── Pointer type vs Object type — who decides?  ⭐  (NEW)
+ *   │   ├── Late Binding (decided at run time)
  *   │   ├── vtable and vptr  ⭐
+ *   │   ├── override and final (C++11)  ⭐
+ *   │   ├── ⚠ Hiding by mistake (signature / const mismatch)
+ *   │   ├── ⚠ Object slicing — virtual needs pointer / reference  (NEW)
  *   │   ├── Rules for Virtual Functions
- *   │   ├── Pure Virtual Functions
- *   │   ├── Pure Virtual Function WITH a body  (NEW)
- *   │   ├── Abstract Classes
- *   │   ├── Rules for Abstract Classes
- *   │   ├── Virtual Destructors
- *   │   ├── Pure Virtual Destructor  (NEW)
- *   │   ├── Overriding and Hiding
- *   │   ├── ⚠ Virtual call inside constructor / destructor  (NEW)
- *   │   ├── ⚠ Default arguments in virtual functions  (NEW)
- *   │   ├── Cost of virtual (extra pointer, no inline)  (NEW)
- *   │   └── Example Hierarchy (Shape → Circle / Rectangle)
+ *   │   ├── Calling the base version inside an override  (NEW)
+ *   │   ├── Virtual Destructors  ⭐
+ *   │   ├── ⚠ Virtual call inside constructor / destructor
+ *   │   ├── ⚠ Default arguments in virtual functions
+ *   │   └── Cost of virtual (extra pointer, no inline)
  *   │
- *   ├── 11. STATIC MEMBERS
- *   │   ├── Static Data Members
- *   │   ├── Static Member Functions
- *   │   ├── Lifetime and Scope of Static Members
- *   │   ├── Initialization of Static Data
- *   │   ├── static const and inline static (C++17)  (NEW)
- *   │   ├── Static local variable inside a member function  (NEW)
- *   │   ├── Counting objects with a static counter  (NEW)
- *   │   └── Static vs Non-Static Members
+ *   ├── 11. ABSTRACT CLASSES AND INTERFACES  (NEW FILE)
+ *   │   ├── The problem: a fake body in the base class  (NEW)
+ *   │   ├── Pure Virtual Functions ("= 0" means PURE, not "returns 0")  ⭐
+ *   │   ├── Abstract Classes (at least one pure virtual left)  ⭐
+ *   │   ├── Concrete Class vs Abstract Class  (NEW)
+ *   │   ├── What you can / can't do (object ✘, pointer / reference ✔)  ⭐
+ *   │   ├── Abstract class WITH constructor, data, normal functions
+ *   │   ├── Partly implemented child is STILL abstract  (NEW)
+ *   │   ├── Pure Virtual Function WITH a body
+ *   │   ├── Pure Virtual Destructor
+ *   │   ├── Interface (class with ONLY pure virtual functions)  ⭐
+ *   │   ├── Multiple interfaces on one class  (NEW)
+ *   │   ├── Template Method (abstract class with fixed steps)  (NEW)
+ *   │   ├── Program to an interface (Payment example)  (NEW)
+ *   │   ├── ⚠ "pure virtual method called" (call from constructor)  (NEW)
+ *   │   ├── Abstract Class vs Interface  ⭐
+ *   │   └── Common myths about abstract classes  (NEW)
  *   │
- *   ├── 12. TYPE CASTING IN OOP
+ *   ├── 12. ABSTRACTION
+ *   │   ├── Concept of Abstraction (show WHAT, hide HOW)
+ *   │   ├── Hiding Implementation Details
+ *   │   ├── Showing Only Essential Features
+ *   │   ├── Abstraction via abstract class / interface (recap of 11)
+ *   │   ├── Abstraction using header files
+ *   │   └── Abstraction vs Encapsulation  ⭐
+ *   │
+ *   ├── 13. TYPE CASTING IN OOP
  *   │   ├── static_cast
  *   │   ├── dynamic_cast  ⭐
  *   │   │   └── nullptr (pointer) / bad_cast (reference)  (NEW)
@@ -254,7 +269,7 @@
  *   │   ├── RTTI: typeid and type_info  (NEW)
  *   │   └── User-defined Conversions (ctor + operator)  (NEW)
  *   │
- *   ├── 13. RELATIONSHIPS BETWEEN CLASSES
+ *   ├── 14. RELATIONSHIPS BETWEEN CLASSES
  *   │   ├── Association
  *   │   ├── Aggregation (weak HAS-A)
  *   │   ├── Composition (strong HAS-A)  ⭐
@@ -263,7 +278,7 @@
  *   │   ├── Composition over Inheritance  ⭐  (NEW)
  *   │   └── Real-Life Implementation Examples
  *   │
- *   ├── 14. EXCEPTION HANDLING WITH CLASSES  (NEW)
+ *   ├── 15. EXCEPTION HANDLING WITH CLASSES  (NEW)
  *   │   ├── Custom Exception Class (derive from std::exception)
  *   │   ├── Override what()
  *   │   ├── Exception Hierarchy + catch order (child first)
@@ -273,7 +288,7 @@
  *   │   ├── noexcept (and why move ctor should be noexcept)
  *   │   └── Stack Unwinding + RAII
  *   │
- *   ├── 15. OBJECT LIFETIME AND MEMORY  (NEW)
+ *   ├── 16. OBJECT LIFETIME AND MEMORY  (NEW)
  *   │   ├── Objects on Stack vs Heap
  *   │   ├── new / delete with Objects
  *   │   ├── new[] / delete[] for Array of Objects
@@ -287,7 +302,7 @@
  *   │   ├── Lifetime of Temporary Objects
  *   │   └── ⚠ Dangling Pointers / References to objects
  *   │
- *   ├── 16. TEMPLATES WITH OOP (GENERIC CLASSES)  (NEW)
+ *   ├── 17. TEMPLATES WITH OOP (GENERIC CLASSES)  (NEW)
  *   │   ├── Class Template
  *   │   ├── Member Function Template
  *   │   ├── Template Specialization (full / partial)
@@ -295,7 +310,7 @@
  *   │   ├── CRTP (Curiously Recurring Template Pattern)
  *   │   └── Templates vs Virtual Functions (when to use which)
  *   │
- *   ├── 17. DESIGN PRINCIPLES  (NEW)
+ *   ├── 18. DESIGN PRINCIPLES  (NEW)
  *   │   ├── SOLID  ⭐
  *   │   │   ├── S → Single Responsibility
  *   │   │   ├── O → Open / Closed
@@ -306,7 +321,7 @@
  *   │   ├── Composition over Inheritance
  *   │   └── Law of Demeter (talk only to close friends)
  *   │
- *   ├── 18. DESIGN PATTERNS & IDIOMS (BASIC)  (NEW)
+ *   ├── 19. DESIGN PATTERNS & IDIOMS (BASIC)  (NEW)
  *   │   ├── Creational
  *   │   │   ├── Singleton  ⭐
  *   │   │   ├── Factory  ⭐
@@ -326,7 +341,7 @@
  *   │       ├── Copy-and-Swap
  *   │       └── NVI (Non-Virtual Interface)
  *   │
- *   └── 19. PRACTICAL IMPLEMENTATION / DESIGN
+ *   └── 20. PRACTICAL IMPLEMENTATION / DESIGN
  *       ├── Applying All Four OOP Pillars Together
  *       ├── UML Class Diagrams (Basic Understanding)
  *       ├── Modular OOP Design
@@ -342,7 +357,11 @@
  *
  *  ✔ The old roadmap had some topics twice ("Virtual Base Class" in 6,
  *    "Static Members" in 2 and 11). They are now listed ONCE only.
- *  ✔ Old section 14 (Practical) moved to 19, so it stays at the end.
+ *  ✔ Order (2026-12): Static Members moved up next to Class basics;
+ *    Friend + Operator Overloading come before Inheritance;
+ *    Virtual (10) → Abstract Class (11) → Abstraction (12) come AFTER
+ *    Inheritance + Polymorphism, because "= 0" needs "virtual" first.
+ *  ✔ Practical Implementation stays at the end (20).
  *
  *
  * ╔═══════════════════════════════════════════════════════════════════════════╗
@@ -356,22 +375,23 @@
  *   01_Introduction.cpp              ─► 1.  Introduction to OOP
  *   02_ClassObject.cpp               ─► 2.  Class and Object
  *   03_Constructors.cpp              ─► 3.  Constructors and Destructors
- *   04_Encapsulation.cpp             ─► 4.  Encapsulation
- *   05_Abstraction.cpp               ─► 5.  Abstraction
- *   06_Inheritance.cpp               ─► 6.  Inheritance
- *   07_Polymorphism.cpp              ─► 7.  Polymorphism
- *   08_FriendFunction.cpp            ─► 8.  Friend Concept
- *   09_OperatorOverloading.cpp       ─► 9.  Operator Overloading
- *   10_VirtualFunction.cpp           ─► 10. Virtual Functions, Abstract
- *   11_StaticMembers.cpp             ─► 11. Static Members
- *   12_TypeCasting.cpp               ─► 12. Type Casting in OOP
- *   13_ClassRelationships.cpp        ─► 13. Relationships Between Classes
- *   14_ExceptionsWithClasses.cpp     ─► 14. Exception Handling with Classes
- *   15_ObjectLifetimeMemory.cpp      ─► 15. Object Lifetime and Memory
- *   16_ClassTemplates.cpp            ─► 16. Templates with OOP
- *   17_DesignPrinciples.cpp          ─► 17. Design Principles (SOLID)
- *   18_DesignPatterns.cpp            ─► 18. Design Patterns & Idioms
- *   19_MiniProjects.cpp              ─► 19. Practical Implementation
+ *   04_StaticMembers.cpp             ─► 4.  Static Members
+ *   05_Encapsulation.cpp             ─► 5.  Encapsulation
+ *   06_FriendFunction.cpp            ─► 6.  Friend Concept
+ *   07_OperatorOverloading.cpp       ─► 7.  Operator Overloading
+ *   08_Inheritance.cpp               ─► 8.  Inheritance
+ *   09_Polymorphism.cpp              ─► 9.  Polymorphism (overview)
+ *   10_VirtualFunction.cpp           ─► 10. Virtual Functions
+ *   11_AbstractClass.cpp             ─► 11. Abstract Classes & Interfaces
+ *   12_Abstraction.cpp               ─► 12. Abstraction
+ *   13_TypeCasting.cpp               ─► 13. Type Casting in OOP
+ *   14_ClassRelationships.cpp        ─► 14. Relationships Between Classes
+ *   15_ExceptionsWithClasses.cpp     ─► 15. Exception Handling with Classes
+ *   16_ObjectLifetimeMemory.cpp      ─► 16. Object Lifetime and Memory
+ *   17_ClassTemplates.cpp            ─► 17. Templates with OOP
+ *   18_DesignPrinciples.cpp          ─► 18. Design Principles (SOLID)
+ *   19_DesignPatterns.cpp            ─► 19. Design Patterns & Idioms
+ *   20_MiniProjects.cpp              ─► 20. Practical Implementation
  *
  *
  * ╔═══════════════════════════════════════════════════════════════════════════╗

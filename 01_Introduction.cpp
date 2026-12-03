@@ -106,10 +106,10 @@
  *                       └──────────┬──────────┘
  *                ┌─────────────────┼─────────────────┐
  *                ▼                 ▼                 ▼
- *         ┌────────────┐    ┌────────────┐    ┌────────────┐
- *         │ s1         │    │ s2         │    │ s3         │
- *         │ "Amit", 1  │    │ "Neha", 2  │    │ "Ravi", 3  │
- *         └────────────┘    └────────────┘    └────────────┘
+ *         ┌─────────────┐    ┌─────────────┐    ┌──────────────┐
+ *         │ s1          │    │ s2          │    │ s3           │
+ *         │ "Ankit", 1  │    │ "Nandini", 2│    │ "Shivanii", 3│
+ *         └─────────────┘    └─────────────┘    └──────────────┘
  *
  *  ✔ Like a house map (class) and the real houses built from it (objects)
  *
@@ -224,8 +224,8 @@ public:
 
 int main() {
 
-    BankAccount a("Amit");
-    BankAccount b("Neha");               // separate object, separate data
+    BankAccount a("Ankit");
+    BankAccount b("Nandini");               // separate object, separate data
 
     a.deposit(1000);
     a.withdraw(300);
@@ -234,7 +234,7 @@ int main() {
     cout << a.getBalance() << endl;      // 700
     cout << b.getBalance() << endl;      // 500
 
-    b.withdraw(2000);                    // Neha: Not enough money
+    b.withdraw(2000);                    // Nandini: Not enough money
 
     // a.balance = -99999;               // ERROR: balance is private
 
@@ -271,13 +271,13 @@ int main() {
 
     Student s1, s2, s3;                  // 3 objects (instances)
 
-    s1.name = "Amit";  s1.marks = 85;
-    s2.name = "Neha";  s2.marks = 92;
-    s3.name = "Ravi";  s3.marks = 35;
+    s1.name = "Ankit";    s1.marks = 85;
+    s2.name = "Nandini";  s2.marks = 92;
+    s3.name = "Shivani";  s3.marks = 35;
 
-    s1.show();                           // Amit got 85
-    s2.show();                           // Neha got 92
-    s3.show();                           // Ravi got 35
+    s1.show();                           // Ankit   got 85
+    s2.show();                           // Nandini got 92
+    s3.show();                           // Shivani got 35
 
     cout << boolalpha;
     cout << s3.passed() << endl;         // false
@@ -323,11 +323,11 @@ public:
 int main() {
 
     Payment upi;
-    Order o("Amit", 499);
+    Order o("Ankit", 499);
 
     o.placeOrder(upi);
-    // Charging Amit Rs.499
-    // Order placed for Amit
+    // Charging Ankit Rs.499
+    // Order placed for Ankit
 
     return 0;
 }

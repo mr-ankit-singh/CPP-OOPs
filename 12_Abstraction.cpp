@@ -28,8 +28,9 @@
  *  ────────────────────────────────────────────────────────────────────────────
  *  ✔ 1. Classes      → make only the needed members public (interface),
  *                      keep the implementation private
- *  ✔ 2. Abstract classes → pure virtual functions say "WHAT to do"
- *                      without saying "HOW"; child classes give the HOW
+ *  ✔ 2. Abstract classes / interfaces → pure virtual functions say
+ *                      "WHAT to do", child classes give the "HOW"
+ *                      (full detail: 11_AbstractClass.cpp)
  *  ✔ 3. Header files → users see only the .h (declarations), not the
  *                      .cpp (bodies)
  *
@@ -49,14 +50,13 @@
  *   Abstraction via a class        ─► public startCar(), private steps
  *   Hiding implementation details  ─► TV, Car — use without the circuit
  *   Showing only essential features ─► Smartphone
- *   Abstract classes               ─► at least one pure virtual function
- *   Pure virtual functions         ─► virtual void f() = 0;
- *   Rules of abstract classes      ─► ctor, data, pointer, must override
- *   Interface                      ─► class with ONLY pure virtual fns
+ *   Abstraction via an interface   ─► MusicPlayer knows only play()
  *   Abstraction via header files   ─► .h shows WHAT, .cpp hides HOW
  *   Abstraction vs Encapsulation   ─► table + example
  *
- *  ✔ vtable, virtual destructors in depth → see 10_VirtualFunction.cpp
+ *  ✔ Read first: 10_VirtualFunction.cpp → 11_AbstractClass.cpp
+ *  ✔ This file = the IDEA of abstraction; file 11 = the C++ TOOL
+ *    (abstract class, pure virtual, interface) in full detail
  */
 
 
@@ -196,185 +196,18 @@ int main() {
 
 
 /*
-┌── Syntax ─────────────────────────────────────────────────────────────────┐
-│  Abstract class ->
-│      class Animal { public: virtual void sound() = 0; };
-│      class Dog : public Animal { public: void sound() override {...} };
-│
-│  ✔ Definition : An abstract class has AT LEAST ONE pure virtual
-│                 function. You can NOT create its object. It is a
-│                 blueprint that child classes must complete.
-│  ✔ It says "every Animal can make a sound", but not WHICH sound
-└───────────────────────────────────────────────────────────────────────────┘
-*/
-
-#include <iostream>
-using namespace std;
-
-class Animal {
-public:
-    virtual void sound() = 0;            // pure virtual function
-    virtual ~Animal() {}
-};
-
-class Dog : public Animal {
-public:
-    void sound() override { cout << "Woof Woof!" << endl; }
-};
-
-class Cat : public Animal {
-public:
-    void sound() override { cout << "Meow Meow!" << endl; }
-};
-
-int main() {
-
-    // Animal a;                         // ERROR: Animal is abstract
-
-    Dog dog;
-    Cat cat;
-    dog.sound();                         // Woof Woof!
-    cat.sound();                         // Meow Meow!
-
-    Animal* pets[] = {&dog, &cat};       // pointer to abstract class: OK
-    for (Animal* p : pets) p->sound();
-    // Woof Woof!
-    // Meow Meow!
-
-    return 0;
-}
-
-
-/*
-┌── Syntax ─────────────────────────────────────────────────────────────────┐
-│  Pure virtual function ->
-│      virtual ReturnType name(params) = 0;
-│
-│  ✔ Definition : A virtual function with "= 0" and (usually) no body.
-│                 It MUST be overridden in the child class. Having even
-│                 one of them makes the class abstract.
-│  ✔ Shape says "every shape has area()" — Rectangle and Circle say how
-└───────────────────────────────────────────────────────────────────────────┘
-*/
-
-#include <iostream>
-using namespace std;
-
-class Shape {
-public:
-    virtual double area() = 0;           // pure virtual
-    virtual ~Shape() {}
-};
-
-class Rectangle : public Shape {
-private:
-    double width, height;
-
-public:
-    Rectangle(double w, double h) : width(w), height(h) {}
-    double area() override { return width * height; }
-};
-
-class Circle : public Shape {
-private:
-    double radius;
-
-public:
-    Circle(double r) : radius(r) {}
-    double area() override { return 3.14159 * radius * radius; }
-};
-
-int main() {
-
-    Rectangle rect(10.0, 5.0);
-    Circle circ(7.0);
-
-    cout << "Rectangle: " << rect.area() << endl;    // Rectangle: 50
-    cout << "Circle: " << circ.area() << endl;       // Circle: 153.938
-
-    return 0;
-}
-
-
-/*
 ┌── Example ────────────────────────────────────────────────────────────────┐
-│  Rules of abstract classes
-│  ✔ 1. No objects of it — but POINTERS and REFERENCES to it are fine
-│  ✔ 2. It CAN have data members, normal functions and a constructor
-│       (the constructor runs when a child object is made)
-│  ✔ 3. A child that does NOT override every pure virtual function is
-│       ALSO abstract
-│  ✔ 4. Give it a virtual destructor (so delete via base pointer works)
-└───────────────────────────────────────────────────────────────────────────┘
-*/
-
-#include <iostream>
-#include <string>
-using namespace std;
-
-class Employee {                                 // abstract
-protected:
-    string name;                                 // data member: OK
-
-public:
-    Employee(string n) : name(n) {               // constructor: OK
-        cout << "Employee ctor for " << name << endl;
-    }
-
-    virtual double salary() = 0;                 // pure virtual
-    virtual string role() = 0;
-
-    void payslip() {                             // normal function: OK
-        cout << name << " (" << role() << "): " << salary() << endl;
-    }
-
-    virtual ~Employee() {}
-};
-
-class Manager : public Employee {
-public:
-    Manager(string n) : Employee(n) {}
-    double salary() override { return 90000; }
-    string role() override { return "Manager"; }
-};
-
-class Intern : public Employee {                 // overrides only ONE
-public:
-    Intern(string n) : Employee(n) {}
-    double salary() override { return 15000; }
-    // role() missing → Intern is still abstract
-};
-
-int main() {
-
-    Manager m("Neha");                   // Employee ctor for Neha
-    m.payslip();                         // Neha (Manager): 90000
-
-    Employee& ref = m;                   // reference to abstract: OK
-    cout << ref.role() << endl;          // Manager
-
-    // Intern i("Ravi");                 // ERROR: Intern is abstract
-
-    return 0;
-}
-
-
-/*
-┌── Syntax ─────────────────────────────────────────────────────────────────┐
-│  Interface (class with ONLY pure virtual functions) ->
-│      class IPayment {
-│      public:
-│          virtual bool pay(double amt) = 0;
-│          virtual ~IPayment() = default;
-│      };
+│  Abstraction using an abstract class / interface (recap of file 11)
+│  ✔ Pure virtual functions, abstract classes and interfaces are
+│    explained IN DEPTH in 11_AbstractClass.cpp — read that first.
+│  ✔ Here only the ABSTRACTION view: MusicPlayer knows only WHAT an
+│    output device can do (play), never HOW (Bluetooth? wire?).
+│  ✔ Player ko sirf "play() karo" pata hai. Speaker badlo, headphone
+│    lagao — Player ka code nahi badalta. Yahi abstraction hai.
 │
-│  ✔ Definition : C++ has no "interface" keyword. A class with ONLY pure
-│                 virtual functions (and no data) works as an interface:
-│                 a contract that says what a class MUST be able to do.
-│  ✔ Many people start interface names with I (IPayment, IPrintable)
-│  ✔ A class can implement MANY interfaces (multiple inheritance)
-│  ✔ Code that uses IPayment works with ANY payment type — even ones
-│    written later
+│      MusicPlayer ──uses──► AudioOutput  (WHAT: play)
+│                                △     △
+│                         Speaker       BluetoothHeadphone  (HOW)
 └───────────────────────────────────────────────────────────────────────────┘
 */
 
@@ -382,57 +215,44 @@ int main() {
 #include <string>
 using namespace std;
 
-class IPayment {                                 // interface
+class AudioOutput {                      // interface: only WHAT
 public:
-    virtual bool pay(double amount) = 0;
-    virtual string name() = 0;
-    virtual ~IPayment() = default;
+    virtual void play(const string& song) = 0;
+    virtual ~AudioOutput() = default;
 };
 
-class INotifier {                                // another interface
+class Speaker : public AudioOutput {     // one HOW
 public:
-    virtual void notify(string msg) = 0;
-    virtual ~INotifier() = default;
-};
-
-class UPI : public IPayment {
-public:
-    bool pay(double a) override {
-        cout << "UPI paid " << a << endl;
-        return true;
+    void play(const string& song) override {
+        cout << "Speaker (wired): " << song << endl;
     }
-    string name() override { return "UPI"; }
 };
 
-class Card : public IPayment, public INotifier { // two interfaces
+class BluetoothHeadphone : public AudioOutput {   // another HOW
 public:
-    bool pay(double a) override {
-        cout << "Card paid " << a << endl;
-        return true;
+    void play(const string& song) override {
+        cout << "pairing... connected. Headphone: " << song << endl;
     }
-    string name() override { return "Card"; }
-    void notify(string msg) override { cout << "SMS: " << msg << endl; }
 };
 
-void checkout(IPayment& method, double amount) { // knows only the contract
-    if (method.pay(amount))
-        cout << "Order done via " << method.name() << endl;
-}
+class MusicPlayer {
+    AudioOutput& out;                    // knows only the interface
+
+public:
+    explicit MusicPlayer(AudioOutput& o) : out(o) {}
+    void start(const string& song) { out.play(song); }
+};
 
 int main() {
 
-    UPI upi;
-    Card card;
+    Speaker s;
+    BluetoothHeadphone h;
 
-    checkout(upi, 499);
-    // UPI paid 499
-    // Order done via UPI
-
-    checkout(card, 1299);
-    // Card paid 1299
-    // Order done via Card
-
-    card.notify("Rs.1299 debited");      // SMS: Rs.1299 debited
+    MusicPlayer p1(s);
+    MusicPlayer p2(h);
+    p1.start("Kesariya");                // Speaker (wired): Kesariya
+    p2.start("Kesariya");
+    // pairing... connected. Headphone: Kesariya
 
     return 0;
 }

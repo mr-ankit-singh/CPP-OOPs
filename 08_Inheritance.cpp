@@ -90,6 +90,13 @@
  *   Upcasting / downcasting      ─► child → base is safe, base → child not
  *   Object slicing               ─► child copied into base loses its part
  *   What is NOT inherited        ─► ctors, dtor, operator=, friends
+ *
+ *  ✔ Some blocks below (final, downcasting, slicing) already use the
+ *    word "virtual" in a function. Abhi bas itna samjho: "virtual =
+ *    child ka version chalega". Poori detail → 10_VirtualFunction.cpp
+ *  ⚠ "virtual public Person" (virtual BASE class, diamond fix) is a
+ *    DIFFERENT use of the same word — it has nothing to do with virtual
+ *    FUNCTIONS. Same keyword, alag kaam.
  */
 
 
@@ -713,7 +720,8 @@ int main() {
 │                 signature (name + parameters).
 │  ✔ An object of the derived class calls the derived version
 │  ⚠ Without virtual, a BASE POINTER still calls the base version.
-│    For true runtime overriding → virtual (see 07_Polymorphism.cpp)
+│    For true runtime overriding → virtual (overview in
+│    09_Polymorphism.cpp, full detail in 10_VirtualFunction.cpp)
 └───────────────────────────────────────────────────────────────────────────┘
 */
 
@@ -941,6 +949,9 @@ int main() {
 │              Teacher      Student
 │                    \      /
 │                       TA
+│
+│  ⚠ This "virtual" ≠ virtual FUNCTION. Here it only means "share ONE
+│    copy of the base". Virtual functions → 10_VirtualFunction.cpp
 └───────────────────────────────────────────────────────────────────────────┘
 */
 
@@ -1041,7 +1052,7 @@ int main() {
 │                  (the Animal may be a Cat!). Use dynamic_cast — it
 │                  gives nullptr if the object is not really that type.
 │  ⚠ dynamic_cast needs at least one virtual function in the base
-│  ✔ More on casts → 12_TypeCasting.cpp
+│  ✔ More on casts → 13_TypeCasting.cpp
 └───────────────────────────────────────────────────────────────────────────┘
 */
 

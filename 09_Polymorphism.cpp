@@ -62,8 +62,11 @@
  *   Static polymorphism (CRTP)   ─► polymorphism with templates
  *   std::variant + std::visit    ─► polymorphism without inheritance
  *
- *  ✔ vtable / vptr and rules of virtual functions → 10_VirtualFunction.cpp
- *  ✔ Operator overloading in depth → 09_OperatorOverloading.cpp
+ *  ✔ This file = a quick OVERVIEW of both kinds. The run-time part is
+ *    explained in depth in the next two files:
+ *        10_VirtualFunction.cpp → virtual, vtable / vptr, traps
+ *        11_AbstractClass.cpp   → pure virtual, abstract class, interface
+ *  ✔ Operator overloading in depth → 07_OperatorOverloading.cpp
  */
 
 
@@ -384,6 +387,7 @@ int main() {
 │                            children can be created.
 │  ✔ A base function (describe) can call area() — the CHILD's version
 │    runs. The base writes the common steps, children fill the gaps.
+│  ✔ This is only a preview → full detail in 11_AbstractClass.cpp
 └───────────────────────────────────────────────────────────────────────────┘
 */
 

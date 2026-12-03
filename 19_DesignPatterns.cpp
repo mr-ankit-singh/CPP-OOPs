@@ -724,7 +724,7 @@ int main() {
 │    exception. No "forgot to close / unlock / delete" bugs.
 │  ✔ Standard RAII types: unique_ptr, shared_ptr, vector, string,
 │    fstream, lock_guard, scoped_lock
-│  ✔ More → 03_Constructors.cpp and 14_ExceptionsWithClasses.cpp
+│  ✔ More → 03_Constructors.cpp and 15_ExceptionsWithClasses.cpp
 └───────────────────────────────────────────────────────────────────────────┘
 */
 
@@ -826,7 +826,7 @@ int main() {
 │    there) and swapping its contents into *this
 │  ✔ Safe on self-assignment, strong exception safety, and one operator=
 │    works for both copy and move
-│  ✔ Full explanation → 09_OperatorOverloading.cpp
+│  ✔ Full explanation → 07_OperatorOverloading.cpp
 └───────────────────────────────────────────────────────────────────────────┘
 */
 

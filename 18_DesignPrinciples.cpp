@@ -500,7 +500,7 @@ int main() {
 │  ✘ Bad : FlyingDuck, SwimmingDuck, FlyingSwimmingDuck, RubberDuck ...
 │          one subclass for every mix of abilities (class explosion)
 │  ✔ Good: Duck HAS a FlyBehaviour. Mix and change at run time.
-│  ✔ More detail → 13_ClassRelationships.cpp
+│  ✔ More detail → 14_ClassRelationships.cpp
 └───────────────────────────────────────────────────────────────────────────┘
 */
 
