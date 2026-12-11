@@ -370,16 +370,16 @@ int main() {
 
     {
         auto t = make_shared<Team>("Backend");
-        auto e = make_shared<Employee>("Neha");
+        auto e = make_shared<Employee>("Nandini");
         t->lead = e;
         e->team = t;
 
         if (auto team = e->team.lock())
             cout << e->name << " leads " << team->name << endl;
-        // Neha leads Backend
+        // Nandini leads Backend
     }
     // Team Backend deleted
-    // Employee Neha deleted          (with shared both ways: NOTHING here)
+    // Employee Nandini deleted          (with shared both ways: NOTHING here)
 
     return 0;
 }
@@ -571,16 +571,16 @@ int main() {
     if (!p) cout << "pointer cleared" << endl;       // pointer cleared
 
     // 3. ✘  User* first = &users[0]; users.push_back(...); first->name;
-    vector<User> users = {{"Amit"}};
+    vector<User> users = {{"Ankit"}};
     size_t firstIndex = 0;                           // ✔ keep an index
-    users.push_back({"Neha"});
-    users.push_back({"Ravi"});
-    cout << users[firstIndex].name << endl;          // Amit
+    users.push_back({"Nandini"});
+    users.push_back({"Dev"});
+    cout << users[firstIndex].name << endl;          // Ankit
 
     // 4. ✔ shared_ptr + weak_ptr tells you if the object is gone
     weak_ptr<User> watcher;
     {
-        auto owner = make_shared<User>(User{"Sara"});
+        auto owner = make_shared<User>(User{"Khushi"});
         watcher = owner;
     }
     cout << boolalpha << watcher.expired() << endl;  // true

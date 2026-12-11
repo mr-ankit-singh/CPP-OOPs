@@ -163,8 +163,8 @@ public:
 int main() {
 
     Student student1;
-    student1.setDetails("Alice", 20);
-    student1.displayDetails();           // Name: Alice, Age: 20
+    student1.setDetails("Khushi", 20);
+    student1.displayDetails();           // Name: Khushi, Age: 20
 
     return 0;
 }
@@ -204,10 +204,10 @@ public:
 int main() {
 
     Employee emp;
-    emp.setName("Bob");
+    emp.setName("Dev");
     emp.setSalary(50000);
     emp.setSalary(-100);                 // Invalid salary!
-    emp.displayInfo();                   // Employee: Bob, Salary: 50000
+    emp.displayInfo();                   // Employee: Dev, Salary: 50000
 
     return 0;
 }
@@ -498,10 +498,10 @@ public:
 
 int main() {
 
-    StudentInfo s(7, "Neha");
+    StudentInfo s(7, "Nandini");
     s.setMarks(92);
     cout << s.getRollNo() << " " << s.getName() << " "
-         << s.getGrade() << endl;        // 7 Neha A
+         << s.getGrade() << endl;        // 7 Nandini A
 
     s.setMarks(130);                     // Marks 0-100 only
     s.setMarks(60);

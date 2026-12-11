@@ -372,9 +372,9 @@ public:
 int main() {
 
     try {
-        Email ok("amit@mail.com");
+        Email ok("ankit@mail.com");
         // header built
-        // Email ready: amit@mail.com
+        // Email ready: ankit@mail.com
         // ~Email
         // header destroyed
     } catch (...) {}
@@ -382,11 +382,11 @@ int main() {
     cout << "---" << endl;           // ---
 
     try {
-        Email bad("amit.mail.com");
+        Email bad("ankit.mail.com");
         // header built
         // header destroyed          (~Email does NOT run)
     } catch (const exception& e) {
-        cout << e.what() << endl;    // Bad email: amit.mail.com
+        cout << e.what() << endl;    // Bad email: ankit.mail.com
     }
 
     return 0;

@@ -237,22 +237,22 @@ int main() {
 
     StudentManager sm;
 
-    Student& a = sm.add(1, "Amit");
+    Student& a = sm.add(1, "Ankit");
     a.addMark(80); a.addMark(90);
-    Student& n = sm.add(2, "Neha");
+    Student& n = sm.add(2, "Nandini");
     n.addMark(95); n.addMark(98);
-    Student& r = sm.add(3, "Ravi");
+    Student& r = sm.add(3, "Dev");
     r.addMark(40); r.addMark(55);
 
     sm.report();
-    // 1 Amit avg 85 grade B
-    // 2 Neha avg 96.5 grade A
-    // 3 Ravi avg 47.5 grade F
+    // 1 Ankit avg 85 grade B
+    // 2 Nandini avg 96.5 grade A
+    // 3 Dev avg 47.5 grade F
 
-    sm.topper();                                 // Topper: Neha
+    sm.topper();                                 // Topper: Nandini
 
     if (auto s = sm.find(3)) cout << "Found " << s->getName() << endl;
-    // Found Ravi
+    // Found Dev
 
     sm.remove(3);
     cout << boolalpha << sm.find(3).has_value() << endl;    // false
@@ -367,24 +367,24 @@ public:
 int main() {
 
     Bank bank;
-    Account& amit = bank.open(make_unique<Savings>("S1", "Amit"), "S1");
+    Account& ankit = bank.open(make_unique<Savings>("S1", "Ankit"), "S1");
     Account& shop = bank.open(make_unique<Current>("C1", "Shop"), "C1");
 
-    amit.deposit(12000);
+    ankit.deposit(12000);
     shop.deposit(2000);
     bank.transfer("S1", "C1", 3000);
 
     try {
-        amit.withdraw(9000);                         // would go below 1000
+        ankit.withdraw(9000);                        // would go below 1000
     } catch (const InsufficientFunds& e) {
-        cout << e.what() << endl;    // Amit: can withdraw at most 8000
+        cout << e.what() << endl;    // Ankit: can withdraw at most 8000
     }
 
     shop.withdraw(8000);                             // overdraft allowed
     bank.monthEnd();
     bank.statements();
     // Shop (C1): +2000 +3000 -8000 = -3000
-    // Amit (S1): +12000 -3000 +int30 = 9030
+    // Ankit (S1): +12000 -3000 +int30 = 9030
 
     return 0;
 }
@@ -467,21 +467,21 @@ public:
 int main() {
 
     vector<unique_ptr<Employee>> staff;
-    staff.push_back(make_unique<FullTime>("Neha", "IT", 80000));
-    staff.push_back(make_unique<Intern>("Ravi", "IT", 15000));
-    staff.push_back(make_unique<Contractor>("Sara", "Design", 600, 100));
+    staff.push_back(make_unique<FullTime>("Nandini", "IT", 80000));
+    staff.push_back(make_unique<Intern>("Dev", "IT", 15000));
+    staff.push_back(make_unique<Contractor>("Khushi", "Design", 600, 100));
 
     double payroll = 0;
     for (const auto& e : staff) { e->print(); payroll += e->salary(); }
-    // #1 Neha [Full-time, IT] Rs.80000
-    // #2 Ravi [Intern, IT] Rs.15000
-    // #3 Sara [Contractor, Design] Rs.60000
+    // #1 Nandini [Full-time, IT] Rs.80000
+    // #2 Dev [Intern, IT] Rs.15000
+    // #3 Khushi [Contractor, Design] Rs.60000
     cout << "Payroll: " << payroll << endl;          // Payroll: 155000
 
     for (auto& e : staff)
         if (e->getDept() == "IT") e->raise(10);      // raise for IT only
-    staff[0]->print();               // #1 Neha [Full-time, IT] Rs.88000
-    staff[1]->print();               // #2 Ravi [Intern, IT] Rs.15000
+    staff[0]->print();               // #1 Nandini [Full-time, IT] Rs.88000
+    staff[1]->print();               // #2 Dev [Intern, IT] Rs.15000
 
     return 0;
 }
@@ -680,21 +680,21 @@ int main() {
     lib.addBook({"111", "Godan", "Premchand"});
     lib.addBook({"222", "Nirmala", "Premchand"});
     lib.addBook({"333", "Gitanjali", "Tagore"});
-    lib.addMember(1, "Amit");
-    lib.addMember(2, "Neha");
+    lib.addMember(1, "Ankit");
+    lib.addMember(2, "Nandini");
 
-    lib.issue(1, "111");                         // Amit took Godan
-    lib.issue(1, "333");                         // Amit took Gitanjali
+    lib.issue(1, "111");                         // Ankit took Godan
+    lib.issue(1, "333");                         // Ankit took Gitanjali
 
     try { lib.issue(1, "222"); }
     catch (const LibraryError& e) { cout << e.what() << endl; }
-    // Amit has 2 books
+    // Ankit has 2 books
 
     try { lib.issue(2, "111"); }
     catch (const LibraryError& e) { cout << e.what() << endl; }
     // Godan is already issued
 
-    lib.giveBack(1, "111", 20);          // Amit returned Godan, fine Rs.30
+    lib.giveBack(1, "111", 20);          // Ankit returned Godan, fine Rs.30
 
     lib.byAuthor("Premchand");
     //   Godan

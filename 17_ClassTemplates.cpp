@@ -77,11 +77,11 @@ public:
 int main() {
 
     Box<int> marks(95);
-    Box<string> name("Neha");
+    Box<string> name("Nandini");
     Box price(499.5);                    // C++17: T guessed as double
 
     cout << marks.get() << endl;         // 95
-    cout << name.get() << endl;          // Neha
+    cout << name.get() << endl;          // Nandini
     cout << price.get() << endl;         // 499.5
 
     marks.set(99);
@@ -244,7 +244,7 @@ public:
 int main() {
 
     Logger log;
-    log.log("user", string("Amit"));     // [user] Amit
+    log.log("user", string("Ankit"));    // [user] Ankit
     log.log("age", 25);                  // [age] 25
     log.log("rating", 4.7);              // [rating] 4.7
 
@@ -411,8 +411,8 @@ int main() {
     // 2 items, Rs.760
 
     LoggedRepo<string> names;
-    names.add("Amit");                   // adding item #1
-    names.add("Neha");                   // adding item #2
+    names.add("Ankit");                  // adding item #1
+    names.add("Nandini");                // adding item #2
 
     return 0;
 }

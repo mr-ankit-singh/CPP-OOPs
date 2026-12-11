@@ -234,7 +234,7 @@ public:
 
 int main() {
 
-    const char* name = "Neha";
+    const char* name = "Nandini";
     // oldLibraryLength(name);           // ERROR: const char* → char*
     cout << oldLibraryLength(const_cast<char*>(name)) << endl;   // 4
 

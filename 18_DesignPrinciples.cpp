@@ -482,11 +482,11 @@ public:
 int main() {
 
     UserList ul;
-    ul.add("Amit");
-    ul.add("Neha");
+    ul.add("Ankit");
+    ul.add("Nandini");
     ul.list();
-    // - Amit
-    // - Neha
+    // - Ankit
+    // - Nandini
 
     return 0;
 }
@@ -603,10 +603,10 @@ public:
 
 int main() {
 
-    Customer amit;
-    Order(400).checkout(amit);           // Paid 400
-    Order(900).checkout(amit);           // Payment failed
-    cout << amit.balance() << endl;      // 600
+    Customer ankit;
+    Order(400).checkout(ankit);          // Paid 400
+    Order(900).checkout(ankit);          // Payment failed
+    cout << ankit.balance() << endl;     // 600
 
     return 0;
 }

@@ -685,10 +685,10 @@ public:
 
 int main() {
 
-    Manager m("Riya", 5);
+    Manager m("Shivani", 5);
     const Employee& e = m;
     e.print();
-    // Name: Riya
+    // Name: Shivani
     // Team: 5 people
 
     return 0;

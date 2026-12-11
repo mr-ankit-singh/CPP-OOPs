@@ -554,19 +554,19 @@ public:
 int main() {
 
     Channel ch("CodeWithAmit");
-    User a("Neha"), b("Ravi");
+    User a("Nandini"), b("Dev");
 
     ch.subscribe(&a);
     ch.subscribe(&b);
     ch.upload("C++ OOP in 1 hour");
     // CodeWithAmit uploaded: C++ OOP in 1 hour
-    //   Neha got notification: C++ OOP in 1 hour
-    //   Ravi got notification: C++ OOP in 1 hour
+    //   Nandini got notification: C++ OOP in 1 hour
+    //   Dev got notification: C++ OOP in 1 hour
 
     ch.unsubscribe(&b);
     ch.upload("Design Patterns");
     // CodeWithAmit uploaded: Design Patterns
-    //   Neha got notification: Design Patterns
+    //   Nandini got notification: Design Patterns
 
     return 0;
 }

@@ -15,9 +15,9 @@
  *        class Student { string name; static int total; };
  *
  *          s1                  s2                  s3
- *        ┌───────────┐       ┌───────────┐       ┌───────────┐
- *        │ name Amit │       │ name Neha │       │ name Ravi │  ← own copy
- *        └─────┬─────┘       └─────┬─────┘       └─────┬─────┘
+ *        ┌──────────────┐    ┌──────────────┐    ┌──────────────┐
+ *        │ name Ankit   │    │ name Nandini │    │ name Dev     │  ← own copy
+ *        └─────┬────────┘    └─────┬────────┘    └─────┬────────┘
  *              └───────────────────┼───────────────────┘
  *                                  ▼
  *                       Student::total = 3              ← ONE shared copy
@@ -146,11 +146,11 @@ double BankAccount::interestRate = 0.04;
 
 int main() {
 
-    BankAccount a("Amit", 10000), b("Neha", 50000);
+    BankAccount a("Ankit", 10000), b("Nandini", 50000);
 
-    BankAccount::printYearly(a);         // Amit earns 400
+    BankAccount::printYearly(a);         // Ankit earns 400
     BankAccount::setRate(0.05);          // one change → all accounts
-    BankAccount::printYearly(b);         // Neha earns 2500
+    BankAccount::printYearly(b);         // Nandini earns 2500
     cout << BankAccount::getRate() << endl;  // 0.05
 
     return 0;
@@ -248,7 +248,7 @@ int main() {
     cout << Config::appName << endl;     // ShopApp
     cout << Config::GST << endl;         // 0.18
 
-    Config::admins.push_back("neha");
+    Config::admins.push_back("nandini");
     cout << Config::admins.size() << endl;   // 2
 
     return 0;
@@ -396,13 +396,13 @@ public:
 
 int main() {
 
-    Employee a("Amit"), b("Neha");
-    a.show();                            // Amit @ TechCorp
-    b.show();                            // Neha @ TechCorp
+    Employee a("Ankit"), b("Nandini");
+    a.show();                            // Ankit @ TechCorp
+    b.show();                            // Nandini @ TechCorp
 
     Employee::rename("TechCorp Global"); // changes it for EVERYONE
-    a.show();                            // Amit @ TechCorp Global
-    b.show();                            // Neha @ TechCorp Global
+    a.show();                            // Ankit @ TechCorp Global
+    b.show();                            // Nandini @ TechCorp Global
 
     return 0;
 }

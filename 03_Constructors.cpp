@@ -317,9 +317,9 @@ int main() {
     cout << c1.area() << endl;           // 314.159
     cout << c2.area() << endl;           // 3.14159
 
-    Account a("Amit");                   // Amit | 0 | Savings
-    Account b("Neha", 5000);             // Neha | 5000 | Savings
-    Account c("Ravi", 900, "Current");   // Ravi | 900 | Current
+    Account a("Ankit");                  // Ankit | 0 | Savings
+    Account b("Nandini", 5000);          // Nandini | 5000 | Savings
+    Account c("Dev", 900, "Current");    // Dev | 900 | Current
 
     return 0;
 }
@@ -661,9 +661,9 @@ int main() {
     Rectangle rect(10.0, 5.0);
     cout << "Area: " << rect.area() << endl;     // Area: 50
 
-    string name = "Amit";
+    string name = "Ankit";
     Order o(101, name);
-    o.show();                                    // #101 for Amit
+    o.show();                                    // #101 for Ankit
 
     return 0;
 }
@@ -795,10 +795,10 @@ public:
 
 int main() {
 
-    User a("Amit", "admin", 30);         // Main ctor: Amit, admin, 30
+    User a("Ankit", "admin", 30);        // Main ctor: Ankit, admin, 30
 
-    User b("Neha");
-    // Main ctor: Neha, guest, 18
+    User b("Nandini");
+    // Main ctor: Nandini, guest, 18
     // Guest created
 
     User c;
@@ -1171,14 +1171,14 @@ public:
 
 int main() {
 
-    Profile a{"Amit", 25, {"cricket", "music"}};
+    Profile a{"Ankit", 25, {"cricket", "music"}};
     Profile b = a;                       // implicit copy constructor
 
-    b.name = "Bunty";
+    b.name = "Khushi";
     b.hobbies.push_back("chess");
 
-    cout << a.name << " " << a.hobbies.size() << endl;   // Amit 2
-    cout << b.name << " " << b.hobbies.size() << endl;   // Bunty 3
+    cout << a.name << " " << a.hobbies.size() << endl;   // Ankit 2
+    cout << b.name << " " << b.hobbies.size() << endl;   // Khushi 3
 
     return 0;
 }

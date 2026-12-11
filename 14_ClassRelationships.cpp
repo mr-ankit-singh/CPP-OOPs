@@ -105,17 +105,17 @@ void Doctor::showPatients() const {
 
 int main() {
 
-    Doctor d1("Mehta"), d2("Rao");
-    Patient p1("Amit"), p2("Neha");
+    Doctor d1("Singh"), d2("Jain");
+    Patient p1("Ankit"), p2("Nandini");
 
     d1.addPatient(&p1);
     d1.addPatient(&p2);
     d2.addPatient(&p1);
 
-    d1.showPatients();                   // Dr. Mehta: Amit Neha
-    d2.showPatients();                   // Dr. Rao: Amit
+    d1.showPatients();                   // Dr. Singh: Ankit Nandini
+    d2.showPatients();                   // Dr. Jain: Ankit
     cout << p1.name << " sees " << p1.doctors.size() << " doctors" << endl;
-    // Amit sees 2 doctors
+    // Ankit sees 2 doctors
 
     return 0;
 }
@@ -165,20 +165,20 @@ public:
 
 int main() {
 
-    Professor a("Sharma"), b("Iyer");    // created outside
+    Professor a("Singh"), b("Jain");     // created outside
 
     {
         Department cs("CS");
         cs.hire(&a);
         cs.hire(&b);
-        cs.show();                       // CS: Sharma Iyer
+        cs.show();                       // CS: Singh Jain
     }                                    // Department CS closed
 
-    cout << a.name << " still here" << endl;   // Sharma still here
+    cout << a.name << " still here" << endl;   // Singh still here
 
     return 0;
-    // Professor Iyer gone
-    // Professor Sharma gone
+    // Professor Jain gone
+    // Professor Singh gone
 }
 
 
@@ -228,12 +228,12 @@ public:
 int main() {
 
     {
-        House h("Amit");
-        // House of Amit:
+        House h("Ankit");
+        // House of Ankit:
         //   Room Kitchen built
         //   Room Bedroom built
     }
-    // Demolishing house of Amit
+    // Demolishing house of Ankit
     //   Room Kitchen destroyed
     //   Room Bedroom destroyed
 
@@ -407,22 +407,22 @@ void enroll(Student& s, Course& c) {
 
 int main() {
 
-    Person p{"Amit", {"K1234567"}};
+    Person p{"Ankit", {"K1234567"}};
     cout << p.name << " -> " << p.passport.number << endl;
-    // Amit -> K1234567
+    // Ankit -> K1234567
 
-    Customer c{"Neha", {{1, 499}, {2, 1299}, {3, 250}}};
+    Customer c{"Nandini", {{1, 499}, {2, 1299}, {3, 250}}};
     cout << c.name << " spent " << c.totalSpent() << endl;
-    // Neha spent 2048
+    // Nandini spent 2048
 
-    Student s1{"Ravi"}, s2{"Sara"};
+    Student s1{"Dev"}, s2{"Khushi"};
     Course dsa{"DSA"}, os{"OS"};
     enroll(s1, dsa);
     enroll(s1, os);
     enroll(s2, dsa);
     cout << dsa.title << " has " << dsa.students.size() << " students, "
          << s1.name << " takes " << s1.courses.size() << " courses" << endl;
-    // DSA has 2 students, Ravi takes 2 courses
+    // DSA has 2 students, Dev takes 2 courses
 
     return 0;
 }
@@ -561,11 +561,11 @@ int main() {
     lib.shelf(0).put(&b1);
     lib.shelf(1).put(&b2);
 
-    Librarian lily("Lily");
-    Member amit("Amit"), neha("Neha");
+    Librarian shivani("Shivani");
+    Member ankit("Ankit"), nandini("Nandini");
 
-    lily.issue(amit, b1);                // Lily issued Godan to Amit
-    lily.issue(neha, b1);                // Godan already issued
+    shivani.issue(ankit, b1);            // Shivani issued Godan to Ankit
+    shivani.issue(nandini, b1);          // Godan already issued
 
     lib.shelf(0).list();                 // Shelf A: Godan(out)
     lib.shelf(1).list();                 // Shelf B: Gitanjali

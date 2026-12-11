@@ -580,7 +580,7 @@ int main() {
     cout << (a == Version{1, 4, 2}) << endl; // true
     cout << (a != b) << endl;                // true
 
-    Student s1{"Amit", 80}, s2{"Neha", 92};
+    Student s1{"Ankit", 80}, s2{"Nandini", 92};
     cout << (s1 < s2) << endl;               // true
 
     return 0;
@@ -783,10 +783,10 @@ public:
 
 int main() {
 
-    SmartPtr p(new User{"Amit"});
-    p->greet();                              // Hi, Amit
-    (*p).name = "Amit Kumar";
-    cout << p->name << endl;                 // Amit Kumar
+    SmartPtr p(new User{"Ankit"});
+    p->greet();                              // Hi, Ankit
+    (*p).name = "Ankit Singh";
+    cout << p->name << endl;                 // Ankit Singh
 
     return 0;                                // memory freed
 }

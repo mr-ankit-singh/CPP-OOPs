@@ -766,7 +766,7 @@ using namespace std;
 
 class Employee {
 public:
-    void showDetails() { cout << "Name: Neha, ID: 101" << endl; }
+    void showDetails() { cout << "Name: Nandini, ID: 101" << endl; }
 };
 
 class Manager : public Employee {
@@ -781,10 +781,10 @@ int main() {
 
     Manager m;
     m.showDetails();
-    // Name: Neha, ID: 101
+    // Name: Nandini, ID: 101
     // Team size: 8
 
-    m.Employee::showDetails();           // Name: Neha, ID: 101
+    m.Employee::showDetails();           // Name: Nandini, ID: 101
 
     return 0;
 }
@@ -923,9 +923,9 @@ int main() {
     // Person ctor
     // Person ctor                       (twice!)
 
-    // ta.name = "Ravi";                 // ERROR: ambiguous
-    ta.Teacher::name = "Ravi";
-    cout << ta.Teacher::name << endl;    // Ravi
+    // ta.name = "Dev";                  // ERROR: ambiguous
+    ta.Teacher::name = "Dev";
+    cout << ta.Teacher::name << endl;    // Dev
     cout << ta.Student::name << endl;    // unknown   (other copy!)
 
     return 0;
@@ -984,12 +984,12 @@ public:
 
 int main() {
 
-    TA ta("Ravi");                       // Person ctor: Ravi   (only once)
+    TA ta("Dev");                        // Person ctor: Dev   (only once)
 
-    cout << ta.name << endl;             // Ravi   (no ambiguity)
-    ta.name = "Ravi Kumar";
+    cout << ta.name << endl;             // Dev   (no ambiguity)
+    ta.name = "Dev Singh";
     cout << ta.Teacher::name << " | " << ta.Student::name << endl;
-    // Ravi Kumar | Ravi Kumar           (same single copy)
+    // Dev Singh | Dev Singh           (same single copy)
 
     return 0;
 }
@@ -1115,7 +1115,7 @@ public:
 
 class EmailNotification : public Notification {
 public:
-    string email = "amit@mail.com";
+    string email = "ankit@mail.com";
     void send() const override {
         cout << "Email to " << email << ": " << text << endl;
     }
@@ -1130,7 +1130,7 @@ int main() {
 
     sendByValue(e);                      // Notify: You have a message
     sendByRef(e);
-    // Email to amit@mail.com: You have a message
+    // Email to ankit@mail.com: You have a message
 
     Notification copy = e;               // sliced: email part is gone
     copy.send();                         // Notify: You have a message

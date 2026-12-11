@@ -265,7 +265,7 @@ protected:
     string department = "IT";            // for child classes
 
 public:
-    string name = "Neha";                // open to all
+    string name = "Nandini";             // open to all
 
     void showSalary() {                  // public function can read private
         cout << name << " earns " << salary << endl;
@@ -275,8 +275,8 @@ public:
 int main() {
 
     Employee e;
-    cout << e.name << endl;              // Neha
-    e.showSalary();                      // Neha earns 50000
+    cout << e.name << endl;              // Nandini
+    e.showSalary();                      // Nandini earns 50000
 
     // cout << e.salary;                 // ERROR: private
     // cout << e.department;             // ERROR: protected
@@ -561,15 +561,15 @@ int main() {
     const int size = 3;
     Student students[size];
 
-    students[0].name = "Alice";    students[0].age = 20;
-    students[1].name = "Bob";      students[1].age = 22;
-    students[2].name = "Charlie";  students[2].age = 21;
+    students[0].name = "Khushi";    students[0].age = 20;
+    students[1].name = "Dev";      students[1].age = 22;
+    students[2].name = "Shivani";  students[2].age = 21;
 
     for (int i = 0; i < size; i++)
         students[i].display();
-    // Name: Alice, Age: 20
-    // Name: Bob, Age: 22
-    // Name: Charlie, Age: 21
+    // Name: Khushi, Age: 20
+    // Name: Dev, Age: 22
+    // Name: Shivani, Age: 21
 
     return 0;
 }
@@ -610,8 +610,8 @@ int main() {
 
     Student obj[2];                      // 2 students
 
-    obj[0].get_record(1, "Amit");
-    obj[1].get_record(2, "Neha");
+    obj[0].get_record(1, "Ankit");
+    obj[1].get_record(2, "Nandini");
 
     // To take input from the user instead:
     //     int r; string n;
@@ -620,8 +620,8 @@ int main() {
 
     for (int i = 0; i < 2; i++)
         obj[i].show_record();
-    // Roll no: 1, Name: Amit
-    // Roll no: 2, Name: Neha
+    // Roll no: 1, Name: Ankit
+    // Roll no: 2, Name: Nandini
 
     return 0;
 }
@@ -1214,12 +1214,12 @@ public:
 
 int main() {
 
-    Person p(101, "Ravi");
+    Person p(101, "Dev");
     p.setAge(25);
     p.setAge(-5);                        // Invalid age: -5
 
     cout << p.getId() << " " << p.getName() << " "
-         << p.getAge() << endl;          // 101 Ravi 25
+         << p.getAge() << endl;          // 101 Dev 25
 
     return 0;
 }
@@ -1471,12 +1471,12 @@ int main() {
     Bus b;
     Driver d;
     b.number = "MH12-4455";
-    d.name = "Suresh";
+    d.name = "Dev";
 
     b.driver = &d;
     d.bus = &b;
 
-    b.info();                            // Bus MH12-4455 driven by Suresh
+    b.info();                            // Bus MH12-4455 driven by Dev
     cout << d.bus->number << endl;       // MH12-4455
 
     return 0;
